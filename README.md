@@ -5,6 +5,7 @@
 A best-in-class TypeScript boilerplate for designing interior floor plans with **matched 2D and 3D views** of the same scene — built on React, Three.js, Zustand, and Zod — so you can build at the speed of thought with AI, ship an accurate planner, and rank #1 on Google.
 
 **⚡ Demo:** [2d-3d-floor-planner.gallop.software](https://2d-3d-floor-planner.gallop.software)
+**☁️ Cloudflare Demo:** [2d-3d-floor-planner-cloudflare.gallop.software](https://2d-3d-floor-planner-cloudflare.gallop.software)
 **🎨 Template:** [gallop.software/templates](https://gallop.software/templates)
 **📦 Repository:** [github.com/gallop-software/2d-3d-floor-planner](https://github.com/gallop-software/2d-3d-floor-planner)
 **🏷️ Category:** 2D/3D Floor Planner Boilerplate
@@ -337,6 +338,8 @@ Already know which host you want? Use the ready-made prompt for [Cloudflare](#de
 
 ### Deploy to Cloudflare Workers
 
+See it live: **[2d-3d-floor-planner-cloudflare.gallop.software](https://2d-3d-floor-planner-cloudflare.gallop.software)** — the same template, deployed exactly the way this section describes.
+
 **Step 1 — Connect Cloudflare in the Publish view** (`Cmd+6`). Once saved, the editor puts your Cloudflare credentials (`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`) into the terminal environment and makes them available to the AI chat. Wrangler reads those variables automatically, which means **nobody has to run `npx wrangler login`, and no token is ever pasted into a file.**
 
 **Step 2 — Paste this prompt into the AI chat:**
@@ -349,8 +352,11 @@ the terminal environment — do not run `wrangler login`.
 Please:
 1. Rename the Worker in wrangler.jsonc to match my project, and ask me what
    to call it
-2. Run `npm run cf:deploy` to build both pages and create the Worker
-3. Tell me the live URL when it's done, including the /cad/ page
+2. The `routes` block in wrangler.jsonc points at the demo's custom domain,
+   which is not on my account — ask me for my own domain, or remove the block
+   so the Worker gets a workers.dev URL
+3. Run `npm run cf:deploy` to build both pages and create the Worker
+4. Tell me the live URL when it's done, including the /cad/ page
 ```
 
 There are no secrets and no environment variables to collect, so the whole thing runs unattended. The first deploy takes a couple of minutes.
@@ -401,9 +407,21 @@ That's the entire process. No `wrangler login` step is needed: connecting Cloudf
 
 ##### Renaming the Worker
 
-`wrangler.jsonc` ships with the Worker named `2d-3d-floor-planner`. Change `name` to whatever you want the Worker (and its `*.workers.dev` subdomain) to be called, then redeploy. Nothing else references it — unlike adapter-based setups, there is no self-reference binding to keep in sync.
+`wrangler.jsonc` ships with the Worker named `2d-3d-floor-planner`. Change `name` to whatever you want the Worker (and its `*.workers.dev` subdomain) to be called, then redeploy. There is no self-reference binding to keep in sync, unlike adapter-based setups.
 
 The `name` must match the Worker's actual name in your Cloudflare dashboard. If a Git-connected deploy created it under a different name, update `wrangler.jsonc` to match.
+
+##### The Custom Domain
+
+`wrangler.jsonc` also declares the demo's custom domain:
+
+```jsonc
+"routes": [
+  { "pattern": "2d-3d-floor-planner-cloudflare.gallop.software", "custom_domain": true }
+]
+```
+
+`custom_domain: true` means Cloudflare creates and manages the DNS record for that hostname on deploy. **This is the one thing you must change** — the domain has to be on *your* Cloudflare account, or the deploy fails. Point it at a hostname you own, or delete the whole `routes` block to fall back to the free `<worker-name>.<your-subdomain>.workers.dev` URL.
 
 ##### SPA Fallback and the Two Pages
 

@@ -94,4 +94,6 @@ env vars. Cloudflare Workers serves `dist/` directly (`wrangler.jsonc` + `public
 
 The Gallop AI Editor puts `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` in the environment, so
 **never run `wrangler login`** when those are set, and never write a token into a project file.
-Renaming the Worker means changing `name` in `wrangler.jsonc` — nothing else references it.
+Renaming the Worker means changing `name` in `wrangler.jsonc`. That file's `routes` block claims the
+demo's custom domain — a fork must repoint it at a domain on its own Cloudflare account or delete it,
+otherwise the deploy fails.
