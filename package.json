@@ -8,7 +8,11 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
-    "audit:gcode": "esbuild cad/audit.ts --bundle --format=esm --outfile=node_modules/.cache/gcode-audit.mjs --log-level=error && node node_modules/.cache/gcode-audit.mjs"
+    "audit:gcode": "esbuild cad/audit.ts --bundle --format=esm --outfile=node_modules/.cache/gcode-audit.mjs --log-level=error && node node_modules/.cache/gcode-audit.mjs",
+    "cf:build": "npm run build",
+    "cf:preview": "npm run cf:build && wrangler dev",
+    "cf:deploy": "npm run cf:build && wrangler deploy",
+    "cf:upload": "npm run cf:build && wrangler versions upload"
   },
   "dependencies": {
     "@react-three/drei": "^9.114.0",
@@ -28,6 +32,7 @@
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.13",
     "typescript": "^5.6.2",
-    "vite": "^5.4.8"
+    "vite": "^5.4.8",
+    "wrangler": "^4.115.0"
   }
 }
