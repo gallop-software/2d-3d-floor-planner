@@ -83,3 +83,15 @@ Types + Zod are the safety net. After any edit:
 - `npm run dev` — dev server with HMR (Floor Plan at `/`, Cabinet CAD at `/cad/`).
 - `npm run build` — production build (bundles both pages).
 - `npm run audit:gcode` — machine-safety + dimensional audit of all CNC G-code (run after CAD edits).
+
+## Deployment
+
+Both pages build to static files in `dist/`, so there is no server code, no adapter, and no runtime
+env vars. Cloudflare Workers serves `dist/` directly (`wrangler.jsonc` + `public/_headers`):
+
+- `npm run cf:deploy` — build + deploy (creates the Worker on first run).
+- `npm run cf:preview` — build + run the Workers runtime locally.
+
+The Gallop AI Editor puts `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` in the environment, so
+**never run `wrangler login`** when those are set, and never write a token into a project file.
+Renaming the Worker means changing `name` in `wrangler.jsonc` — nothing else references it.
