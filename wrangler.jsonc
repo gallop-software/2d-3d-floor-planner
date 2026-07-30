@@ -8,6 +8,13 @@
     "directory": "dist",
     "not_found_handling": "single-page-application"
   },
+  // Custom domain — Cloudflare manages the DNS record for this hostname.
+  "routes": [
+    {
+      "pattern": "2d-3d-floor-planner-cloudflare.gallop.software",
+      "custom_domain": true
+    }
+  ],
   "observability": {
     "enabled": true
   }
