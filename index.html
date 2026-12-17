@@ -6,36 +6,52 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <title>2D/3D Floor Planner</title>
-    <meta
-      name="description"
-      content="Plan an interior floor plan with matched 2D floor-plan and 3D views — accurate dimensions, cabinets, walls, windows and more."
-    />
+    <title>2D/3D Floor Planner: Plan a Room and See It in 3D</title>
+    <meta name="description" content="Plan a room in 2D and see it in 3D at the same time: walls, windows, doors, cabinets and appliances to the inch, and cut files for the cabinets." />
     <link rel="canonical" href="https://2d-3d-floor-planner.gallop.software/" />
 
     <!-- Open Graph (Facebook, LinkedIn, iMessage, etc.) -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://2d-3d-floor-planner.gallop.software/" />
-    <meta property="og:title" content="2D/3D Floor Planner" />
-    <meta
-      property="og:description"
-      content="Plan an interior floor plan with matched 2D floor-plan and 3D views — accurate dimensions, cabinets, walls, windows and more."
-    />
+    <meta property="og:title" content="2D/3D Floor Planner: Plan a Room and See It in 3D" />
+    <meta property="og:description" content="Plan a room in 2D and see it in 3D at the same time: walls, windows, doors, cabinets and appliances to the inch, and cut files for the cabinets." />
     <meta property="og:image" content="https://2d-3d-floor-planner.gallop.software/screenshot.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content="4000" />
+    <meta property="og:image:height" content="2000" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="2D/3D Floor Planner" />
-    <meta
-      name="twitter:description"
-      content="Plan an interior floor plan with matched 2D floor-plan and 3D views — accurate dimensions, cabinets, walls, windows and more."
-    />
+    <meta name="twitter:title" content="2D/3D Floor Planner: Plan a Room and See It in 3D" />
+    <meta name="twitter:description" content="Plan a room in 2D and see it in 3D at the same time: walls, windows, doors, cabinets and appliances to the inch, and cut files for the cabinets." />
     <meta name="twitter:image" content="https://2d-3d-floor-planner.gallop.software/screenshot.jpg" />
+
+    <!-- What this is, for search engines and AI assistants -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "2D/3D Floor Planner",
+        "description": "Plan a room in 2D and see it in 3D at the same time: walls, windows, doors, cabinets and appliances to the inch, and cut files for the cabinets.",
+        "url": "https://2d-3d-floor-planner.gallop.software/",
+        "image": "https://2d-3d-floor-planner.gallop.software/screenshot.jpg",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- React replaces this when the planner loads. Until then, and for crawlers that never run
+         JavaScript, it says what the page is. -->
+    <div id="root">
+      <h1>2D/3D Floor Planner</h1>
+      <p>Plan a room in 2D and see it in 3D at the same time, with walls, windows, doors, cabinets and appliances to the inch.</p>
+      <p><a href="/cad/">Cabinet CAD</a> turns one cabinet into a 3D drawing and cut files.</p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

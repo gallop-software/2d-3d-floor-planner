@@ -97,3 +97,12 @@ The Gallop AI Editor puts `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` in th
 Renaming the Worker means changing `name` in `wrangler.jsonc`. That file's `routes` block claims the
 demo's custom domain — a fork must repoint it at a domain on its own Cloudflare account or delete it,
 otherwise the deploy fails.
+
+The full walkthrough is `docs/deploy.md`.
+
+## Search and AI discovery
+
+The planner is drawn on a canvas, which search engines cannot read. `index.html` says what it is: the
+title, description, share image, structured data, and the text inside `#root` that React replaces on
+load. Keep them true when the project changes. The address there, in `cad/index.html`,
+`public/robots.txt` and `public/sitemap.xml` is the demo's: replace it with the owner's.

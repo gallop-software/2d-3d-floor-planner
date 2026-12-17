@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://2d-3d-floor-planner.gallop.software/sitemap.xml

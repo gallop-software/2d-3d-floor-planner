@@ -2,6 +2,8 @@
   "name": "2d-3d-floor-planner",
   "private": true,
   "version": "0.2.5",
+  "description": "A floor planner that draws a room in 2D and 3D from one file, with a cabinet page that makes CNC cut files.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
